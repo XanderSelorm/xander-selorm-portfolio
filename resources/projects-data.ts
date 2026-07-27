@@ -8,6 +8,7 @@ const projectsData: IProject[] = [
     description: 'An innovative proprietary agri-tech platform',
     image: '/imgs/projects/treesyt-project.png',
     stack: 'NextJS | TypeScript | TailwindCSS',
+    role: 'Lead Frontend Engineer',
   },
   {
     id: '1m1s-express',
@@ -16,6 +17,7 @@ const projectsData: IProject[] = [
     description: `With 1M1S Express, ride-hailing becomes reliable for your convenience. Whether you need a quick ride, want to schedule one ahead of time, or track your trips in real-time, 1M1S Express has you covered`,
     image: '/imgs/projects/1m1s.png',
     stack: 'NextJS | TypeScript | TailwindCSS',
+    role: 'Lead Frontend Engineer',
     // page: '/projects/1m1s-express',
   },
   {
@@ -35,6 +37,7 @@ const projectsData: IProject[] = [
     image: '/imgs/projects/vizitors-log-project.png',
     stack: 'React JS | TypeScript | TailwindCSS',
     page: '/projects/vizitors-log',
+    role: 'Lead Frontend Engineer',
   },
   {
     id: 'urcook',
@@ -50,7 +53,7 @@ const projectsData: IProject[] = [
     id: 'tailors-note',
     name: 'A productivity tool for the modern day couture',
     url: 'https://www.tailorsnote.com',
-    page: '/projects/projects/tailors-note',
+    page: '/projects/tailors-note',
     description:
       "Tailorsnote offers a novel solution for fashion designers to efficiently manage measurement details, tasks, and customers' data and communications.",
     image: '/imgs/projects/tailors-note-project.png',

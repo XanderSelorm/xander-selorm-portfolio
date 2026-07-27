@@ -4,20 +4,21 @@ import Section from 'components/section';
 import type { GetStaticProps, NextPage } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getAboutBrief } from 'lib/data-service';
+import { getAboutMeData } from 'lib/data-service';
+import { AboutMeData } from 'shared/interfaces';
 
 interface Props {
-  brief: string[];
+  aboutMeData: AboutMeData;
 }
 
-const Works: NextPage<Props> = ({ brief }) => {
+const About: NextPage<Props> = ({ aboutMeData }) => {
   return (
     <Layout
       title="About Me"
       description="Learn more about Alexander Selorm Kubi — a software engineer from Accra, Ghana with experience building scalable web applications and leading engineering teams."
       canonicalPath="/about-me"
     >
-      <Hero>
+      <Hero ghostWords={['LEARN', 'GROW']} orbVariant="subtle">
         {/* Label */}
         <p className="text-sm font-medium tracking-widest text-primary mono_font mb-6">
           // About Me
@@ -30,15 +31,18 @@ const Works: NextPage<Props> = ({ brief }) => {
           <span className="text-primary">Selorm Kubi.</span>
         </h1>
       </Hero>
+
+      {/* Brief / intro */}
       <Section className="text-base">
         <div className="space-y-8 text-start">
-          {brief.map((item, index) => (
+          {aboutMeData.brief.map((item, index) => (
             <p key={index}>{item}</p>
           ))}
         </div>
       </Section>
 
-      {/* <Section className="">
+      {/* Experience, Skills, Tools, Education, Certifications */}
+      {/* <Section className=""> 
         <div className="grid w-full gap-5 md:grid-cols-2">
           <div className="w-full space-y-10 text-start">
             <div id="experience" className="space-y-4">
@@ -138,14 +142,14 @@ const Works: NextPage<Props> = ({ brief }) => {
             </div>
           </div>
         </div>
-      </Section> */}
+      </Section>*/}
     </Layout>
   );
 };
 
 export const getStaticProps: GetStaticProps = async () => {
-  const brief = await getAboutBrief();
-  return { props: { brief }, revalidate: 30 };
+  const aboutMeData = await getAboutMeData();
+  return { props: { aboutMeData }, revalidate: 30 };
 };
 
-export default Works;
+export default About;

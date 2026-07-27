@@ -23,25 +23,56 @@ const ProjectDetails: NextPage<Props> = (props: Props) => {
       <Hero>
         <>
           <section
-            className={`relative h-60 w-full overflow-clip rounded-lg bg-primary text-white`}
+            className={`relative h-60 w-full overflow-clip rounded-lg bg-primary text-primary-foreground`}
           >
             <Image
               src={props.project.image}
-              alt=""
-              layout="fill"
-              objectFit="cover"
+              alt={`${props.project.name} hero image`}
+              fill
+              style={{ objectFit: 'cover' }}
             />
           </section>
         </>
       </Hero>
 
-      {/* <!-- Projects --> */}
+      {/* <!-- Project Detail --> */}
       <Section>
         <h1 className="text-2xl font-bold">{props.project.name}</h1>
 
-        <div className="w-full space-y-10">
-          <p>{props.project.description}</p>
-        </div>
+        {/* Role badge */}
+        {props.project.role && (
+          <p className="text-sm font-medium text-primary mono_font tracking-wider uppercase">
+            {props.project.role}
+          </p>
+        )}
+
+        {/* Structured content when available, otherwise plain description */}
+        {props.project.problem || props.project.outcome ? (
+          <div className="w-full space-y-8">
+            {props.project.problem && (
+              <div className="space-y-2">
+                <h2 className="text-lg font-semibold text-foreground">The Problem</h2>
+                <p className="text-muted-foreground leading-relaxed">{props.project.problem}</p>
+              </div>
+            )}
+            {props.project.description && (
+              <div className="space-y-2">
+                <h2 className="text-lg font-semibold text-foreground">Overview</h2>
+                <p className="text-muted-foreground leading-relaxed">{props.project.description}</p>
+              </div>
+            )}
+            {props.project.outcome && (
+              <div className="space-y-2">
+                <h2 className="text-lg font-semibold text-foreground">The Outcome</h2>
+                <p className="text-muted-foreground leading-relaxed">{props.project.outcome}</p>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="w-full space-y-10">
+            <p>{props.project.description}</p>
+          </div>
+        )}
 
         <div className="flex w-fit flex-wrap text-center text-base font-semibold hover:text-primary hover:underline">
           {props.project.url ? (

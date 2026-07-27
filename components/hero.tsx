@@ -9,7 +9,15 @@ interface IProps {
   centerText?: boolean;
   isFullHeight?: boolean;
   className?: string;
+  ghostWords?: string[];
+  orbVariant?: 'default' | 'shifted' | 'subtle';
 }
+
+const GHOST_POSITIONS = [
+  'top-[15%] left-0',
+  'top-[45%] left-1/3',
+  'top-[70%] right-0',
+];
 
 const Hero: FunctionComponent<IProps> = ({
   children,
@@ -17,6 +25,8 @@ const Hero: FunctionComponent<IProps> = ({
   centerText = false,
   isFullHeight = false,
   className,
+  ghostWords = ['BUILD', 'INTENTIONALLY'],
+  orbVariant = 'default',
 }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const orb1Ref = useRef<HTMLDivElement>(null);
@@ -29,6 +39,10 @@ const Hero: FunctionComponent<IProps> = ({
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+
+    // Respect user's motion preference
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches) return;
 
     const onMouseMove = (e: MouseEvent) => {
       const { left, top, width, height } = section.getBoundingClientRect();
@@ -89,8 +103,8 @@ const Hero: FunctionComponent<IProps> = ({
       ref={sectionRef}
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div ref={orb1Ref} className="hero-orb hero-orb-1" />
-        <div ref={orb2Ref} className="hero-orb hero-orb-2" />
+        <div ref={orb1Ref} className={cn('hero-orb hero-orb-1', orbVariant !== 'default' && `hero-orb-1--${orbVariant}`)} />
+        <div ref={orb2Ref} className={cn('hero-orb hero-orb-2', orbVariant !== 'default' && `hero-orb-2--${orbVariant}`)} />
         <div ref={gridRef} className="hero-grid" />
       </div>
       <Section
@@ -98,8 +112,11 @@ const Hero: FunctionComponent<IProps> = ({
         isContentCentered={centerText}
         className={'!px-0 h-full'}
       >
-        <div className="ghost-text top-[15%] left-0">BUILD</div>
-        <div className="ghost-text top-[45%] left-1/3">INTENTIONALLY</div>
+        {ghostWords.map((word, i) => (
+          <div key={word} className={cn('ghost-text', GHOST_POSITIONS[i % GHOST_POSITIONS.length])}>
+            {word}
+          </div>
+        ))}
         {children}
       </Section>
       {showMouseAnimation ? (

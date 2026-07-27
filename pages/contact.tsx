@@ -84,7 +84,7 @@ const Contact: NextPage = () => {
       canonicalPath="/contact"
       footerHasBorderTop={false}
     >
-      <Hero isFullHeight>
+      <Hero isFullHeight ghostWords={['CONNECT']} orbVariant="shifted">
         {/* Label */}
         <p className="text-sm font-medium tracking-widest text-primary mono_font">
           // get in touch

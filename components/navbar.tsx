@@ -47,7 +47,7 @@ const Navbar = () => {
         <div className="w-full max-w-6xl flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link className="block" href="/">
             <div className="w-100 h-50 relative cursor-pointer rounded-lg bg-foreground dark:bg-transparent p-1.5">
-              <Image src="/icons/icon-logo.png" width={40} height={40} alt="" />
+              <Image src="/icons/icon-logo.png" width={40} height={40} alt="Xander Selorm — Home" />
             </div>
           </Link>
 

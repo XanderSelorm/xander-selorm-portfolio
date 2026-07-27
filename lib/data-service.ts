@@ -1,4 +1,4 @@
-import { IProject } from 'shared/interfaces';
+import { IProject, AboutMeData } from 'shared/interfaces';
 import projectsDataFallback from 'resources/projects-data';
 import aboutMeDataFallback from 'resources/about-me-data';
 import { supabase, supabaseAdmin, isSupabaseConfigured } from 'lib/supabase';
@@ -17,6 +17,9 @@ interface SupabaseProject {
   link_text: string | null;
   page: string | null;
   order_index: number;
+  role: string | null;
+  problem: string | null;
+  outcome: string | null;
 }
 
 function mapRow(row: SupabaseProject): IProject {
@@ -29,6 +32,9 @@ function mapRow(row: SupabaseProject): IProject {
     stack: row.stack,
     linkText: row.link_text ?? undefined,
     page: row.page ?? undefined,
+    role: row.role ?? undefined,
+    problem: row.problem ?? undefined,
+    outcome: row.outcome ?? undefined,
   };
 }
 
@@ -80,6 +86,12 @@ export async function getAboutBrief(): Promise<string[]> {
     return aboutMeDataFallback.brief;
   }
   return (data.brief as string[]) ?? [];
+}
+
+export async function getAboutMeData(): Promise<AboutMeData> {
+  // brief comes from Supabase when configured; structured sections use local fallback
+  const brief = await getAboutBrief();
+  return { ...aboutMeDataFallback, brief };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

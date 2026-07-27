@@ -19,8 +19,8 @@ const ProjectCard = (props: Props) => {
         <Image
           src={props.imgSrc}
           alt={props.title}
-          layout="fill"
-          objectFit="cover"
+          fill
+          style={{ objectFit: 'cover' }}
           className="transition-transform duration-500 group-hover:scale-105"
         />
       </div>

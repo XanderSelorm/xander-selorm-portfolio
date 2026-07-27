@@ -19,7 +19,7 @@ const Projects: NextPage<Props> = ({ projects }) => {
       canonicalPath="/projects"
     >
 
-      <Hero>
+      <Hero ghostWords={['CRAFT']} orbVariant="shifted">
         {/* Label */}
         <p className="text-sm font-medium tracking-widest text-primary mono_font">
           // Projects

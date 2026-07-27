@@ -7,6 +7,9 @@ export interface IProject {
     stack: string;
     linkText?: string;
     page?: string;
+    role?: string;
+    problem?: string;
+    outcome?: string;
 }
 
 export interface AboutMeData {
