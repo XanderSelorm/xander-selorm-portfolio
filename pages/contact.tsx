@@ -5,12 +5,8 @@ import ChannelPill from 'components/ChannelPill';
 import type { NextPage } from 'next';
 import Link from 'next/link';
 import { useState } from 'react';
-import {
-  FiMail,
-  FiTwitter,
-  FiGithub,
-  FiExternalLink,
-} from 'react-icons/fi';
+import { FiMail, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FaXTwitter } from 'react-icons/fa6';
 
 const channels = [
   {
@@ -22,14 +18,14 @@ const channels = [
   },
   {
     id: 'linkedin',
-    icon: FiExternalLink,
+    icon: FiLinkedin,
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/XanderSelorm/',
     external: true,
   },
   {
     id: 'twitter',
-    icon: FiTwitter,
+    icon: FaXTwitter,
     label: 'X',
     href: 'https://www.twitter.com/XanderSelorm/',
     external: true,
@@ -43,36 +39,6 @@ const channels = [
   },
 ];
 
-const contactChannels = [
-  {
-    label: 'Email',
-    value: 'parity_flame_3s@icloud.com',
-    href: 'mailto:parity_flame_3s@icloud.com',
-    icon: FiMail,
-    note: 'Best for project enquiries & opportunities',
-  },
-  {
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/XanderSelorm',
-    href: 'https://www.linkedin.com/in/XanderSelorm/',
-    icon: FiExternalLink,
-    note: 'Connect professionally',
-  },
-  {
-    label: 'X (Twitter)',
-    value: '@XanderSelorm',
-    href: 'https://www.twitter.com/XanderSelorm/',
-    icon: FiTwitter,
-    note: 'Quick conversations & announcements',
-  },
-  {
-    label: 'GitHub',
-    value: 'github.com/XanderSelorm',
-    href: 'https://github.com/XanderSelorm',
-    icon: FiGithub,
-    note: 'Open-source & side projects',
-  },
-];
 
 const Contact: NextPage = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -103,7 +69,7 @@ const Contact: NextPage = () => {
         </p>
 
         {/* Channel pill buttons */}
-        <div className="flex flex-row items-center gap-2 pt-2 flex-wrap">
+        <div className="grid w-full grid-cols-2 gap-2 pt-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           {channels.map((channel) => (
             <ChannelPill
               key={channel.id}
