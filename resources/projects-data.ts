@@ -2,6 +2,15 @@ import { IProject } from "shared/interfaces";
 
 const projectsData: IProject[] = [
   {
+    id: 'profbrainclass',
+    name: 'Law notes that keep up with the law',
+    url: 'https://profbrainclass.com',
+    description:
+      'ProfBrainClass is an invitation-only library for Ghanaian law students: revised lecture notes, past questions, solved answers, marking schemes and audio lessons for every Pre-Bar and National Bar Exams course.',
+    image: '/imgs/projects/profbrainclass-project.png',
+    stack: 'NextJS | TypeScript | TailwindCSS',
+  },
+  {
     id: 'treesyt',
     name: 'Treesyt Website & Dashboard',
     url: 'https://www.treesyt.com',
@@ -23,7 +32,7 @@ const projectsData: IProject[] = [
   {
     id: 'devspool',
     name: 'Bye bye to sending job application emails!',
-    url: 'https://devspool.scynett.com/',
+    url: 'https://scynett.com',
     description:
       'A platform to help streamline the recruiting process for Human Resource Managers and applicants seeking to join Scynett.',
     image: '/imgs/projects/devs-pool-project.png',

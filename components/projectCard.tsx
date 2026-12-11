@@ -36,6 +36,10 @@ const ProjectCard = (props: Props) => {
           {props.link ? (
             <Link
               href={props.link}
+              {...(/^https?:\/\//.test(props.link) && {
+                target: '_blank',
+                rel: 'noopener noreferrer',
+              })}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
             >
               {props.linkText ?? 'View project'} <FiArrowUpRight className="h-4 w-4" />
