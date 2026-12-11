@@ -1,6 +1,7 @@
 import { AboutMeData } from './../shared/interfaces';
 
-const yearsSince = new Date().getFullYear() - 2019 - 1;
+export const CAREER_START_YEAR = 2020;
+export const yearsSince = new Date().getFullYear() - CAREER_START_YEAR;
 
 const aboutMeData: AboutMeData = {
   brief: [

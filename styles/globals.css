@@ -30,10 +30,10 @@
     /* #ffffff */
     --popover-foreground: 15 23 42;
     /* #0f172a */
-    --primary: 201 153 58;
-    /* #c9993a */
-    --primary-foreground: 15 23 42;
-    /* #0f172a */
+    --primary: 138 100 32;
+    /* #8a6420: darker gold so gold text passes WCAG AA (5.1:1) on the light background */
+    --primary-foreground: 248 250 252;
+    /* #f8fafc */
     --secondary: 100 116 139;
     /* #64748b */
     --secondary-foreground: 248 250 252;

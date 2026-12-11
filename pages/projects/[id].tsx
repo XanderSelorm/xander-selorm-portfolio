@@ -20,7 +20,7 @@ const ProjectDetails: NextPage<Props> = (props: Props) => {
       canonicalPath={`/projects/${props.project.id}`}
     >
       {/* <!-- Hero --> */}
-      <Hero>
+      <Hero ghostWords={[]}>
         <>
           <section
             className={`relative h-60 w-full overflow-clip rounded-lg bg-primary text-primary-foreground`}
@@ -48,7 +48,7 @@ const ProjectDetails: NextPage<Props> = (props: Props) => {
 
         {/* Structured content when available, otherwise plain description */}
         {props.project.problem || props.project.outcome ? (
-          <div className="w-full space-y-8">
+          <div className="w-full max-w-[65ch] space-y-8">
             {props.project.problem && (
               <div className="space-y-2">
                 <h2 className="text-lg font-semibold text-foreground">The Problem</h2>
@@ -69,7 +69,7 @@ const ProjectDetails: NextPage<Props> = (props: Props) => {
             )}
           </div>
         ) : (
-          <div className="w-full space-y-10">
+          <div className="w-full max-w-[65ch] space-y-10">
             <p>{props.project.description}</p>
           </div>
         )}

@@ -94,6 +94,9 @@ const Navbar = () => {
             <div className="block md:hidden">
               <button
                 onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
                 className="rounded-lg bg-muted p-2 text-foreground transition hover:opacity-75"
               >
                 <FaBars className="block h-5 w-5" aria-hidden="true" />

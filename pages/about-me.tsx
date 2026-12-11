@@ -34,7 +34,7 @@ const About: NextPage<Props> = ({ aboutMeData }) => {
 
       {/* Brief / intro */}
       <Section className="text-base">
-        <div className="space-y-8 text-start">
+        <div className="max-w-[65ch] space-y-8 text-start">
           {aboutMeData.brief.map((item, index) => (
             <p key={index}>{item}</p>
           ))}

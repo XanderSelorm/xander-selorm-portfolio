@@ -6,6 +6,7 @@ import type { GetStaticProps, NextPage } from 'next';
 import Link from 'next/link';
 import { getProjects } from 'lib/data-service';
 import { IProject } from 'shared/interfaces';
+import { yearsSince } from 'resources/about-me-data';
 
 interface Props {
   projects: IProject[];
@@ -15,7 +16,7 @@ const Home: NextPage<Props> = ({ projects }) => {
   return (
     <Layout
       title="Home"
-      description="Alexander Selorm Kubi — software engineer based in Accra, Ghana. Building high-traffic web applications and leading development teams for 5+ years."
+      description={`Alexander Selorm Kubi — software engineer based in Accra, Ghana. Building high-traffic web applications and leading development teams for ${yearsSince} years.`}
       canonicalPath="/"
     >
       <Hero showMouseAnimation isFullHeight>
@@ -33,7 +34,7 @@ const Home: NextPage<Props> = ({ projects }) => {
         </h1>
 
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-          {new Date().getFullYear() - (2020 + 1)}+ years shipping high-traffic web apps and leading development teams.
+          {yearsSince} years shipping high-traffic web apps and leading development teams.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 pt-4">
