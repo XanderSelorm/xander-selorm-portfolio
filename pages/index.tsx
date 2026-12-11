@@ -47,7 +47,7 @@ const Home: NextPage<Props> = ({ projects }) => {
         </div>
       </Hero>
 
-      <Section>
+      <Section hasInnerContainerWidth={false}>
         <div className="flex items-center justify-between w-full">
           <h2 className="text-2xl font-bold">Featured work</h2>
           <Link

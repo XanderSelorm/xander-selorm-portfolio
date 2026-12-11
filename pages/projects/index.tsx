@@ -19,20 +19,20 @@ const Projects: NextPage<Props> = ({ projects }) => {
       canonicalPath="/projects"
     >
 
-      <Hero ghostWords={['CRAFT']} orbVariant="shifted">
+      <Hero ghostWords={['CRAFT']} orbVariant="shifted" className="pb-0 min-h-[65dvh] justify-center">
         {/* Label */}
         <p className="text-sm font-medium tracking-widest text-primary mono_font">
           // Projects
         </p>
 
         {/* Headline */}
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">
+        <h1 className="text-5xl sm:text-6xl lg:text-8xl font-extrabold tracking-tight leading-[1.05]">
           ... where intention met {' '}
           {/* <br /> */}
           <span className="text-primary">outcome.</span>
         </h1>
       </Hero>
-      <Section className=''>
+      <Section className="pt-0" hasInnerContainerWidth={false}>
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {projects.map(item => (
             <ProjectCard

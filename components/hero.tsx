@@ -113,7 +113,11 @@ const Hero: FunctionComponent<IProps> = ({
       )}
       ref={sectionRef}
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {/* Background fades out toward the bottom so it blends into the next section instead of ending in a hard edge */}
+      <div
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+        aria-hidden="true"
+      >
         <div ref={orb1Ref} className={cn('hero-orb hero-orb-1', orbVariant !== 'default' && `hero-orb-1--${orbVariant}`)} />
         <div ref={orb2Ref} className={cn('hero-orb hero-orb-2', orbVariant !== 'default' && `hero-orb-2--${orbVariant}`)} />
         <div ref={gridRef} className="hero-grid" />

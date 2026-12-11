@@ -15,7 +15,7 @@ interface Props {
 
 const ProjectCard = (props: Props) => {
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/20">
+    <div className="group relative flex flex-col overflow-hidden rounded-xl text-start border border-border bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/20">
       <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-muted">
         <Image
           src={props.imgSrc}
