@@ -20,15 +20,14 @@ const About: NextPage<Props> = ({ aboutMeData }) => {
     >
       <Hero ghostWords={['LEARN', 'GROW']} orbVariant="subtle">
         {/* Label */}
-        <p className="text-sm font-medium tracking-widest text-primary mono_font mb-6">
-          // About Me
+        <p className="text-sm font-medium tracking-widest text-primary mono_font">
+          // About me: Alexander Selorm Kubi
         </p>
 
         {/* Headline */}
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] mb-12">
-          Alexander
-          <br />
-          <span className="text-primary">Selorm Kubi.</span>
+        <h1 className="text-5xl sm:text-6xl lg:text-8xl font-extrabold tracking-tight leading-[1.05]">
+          Still learning,{' '}
+          <span className="whitespace-nowrap text-primary">still building.</span>
         </h1>
       </Hero>
 

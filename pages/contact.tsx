@@ -87,19 +87,19 @@ const Contact: NextPage = () => {
       <Hero isFullHeight ghostWords={['CONNECT']} orbVariant="shifted">
         {/* Label */}
         <p className="text-sm font-medium tracking-widest text-primary mono_font">
-          // get in touch
+          // Get in touch
         </p>
 
         {/* Headline */}
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">
-          Let&apos;s build{' '}
-          <span className="text-primary">something!</span>
+        <h1 className="text-5xl sm:text-6xl lg:text-8xl font-extrabold tracking-tight leading-[1.05]">
+          Let&apos;s build it{' '}
+          <span className="text-primary">intentionally.</span>
         </h1>
 
         {/* Sub-copy */}
         <p className="text-lg sm:text-xl text-muted-foreground max-w-xl leading-relaxed">
           Open to freelance projects, full-time roles, and interesting
-          collaborations. Based in Accra, Ghana — available remotely.
+          collaborations. Based in Accra, Ghana, and available remotely.
         </p>
 
         {/* Channel pill buttons */}
