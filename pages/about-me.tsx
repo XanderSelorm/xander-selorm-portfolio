@@ -18,24 +18,26 @@ const About: NextPage<Props> = ({ aboutMeData }) => {
       description="Learn more about Alexander Selorm Kubi — a software engineer from Accra, Ghana with experience building scalable web applications and leading engineering teams."
       canonicalPath="/about-me"
     >
-      <Hero ghostWords={['LEARN', 'GROW']} orbVariant="subtle">
+      <Hero ghostWords={['LEARN', 'GROW']} orbVariant="subtle" className="pb-0">
         {/* Label */}
-        <p className="text-sm font-medium tracking-widest text-primary mono_font">
+        <p className="self-start text-start text-sm font-medium tracking-widest text-primary mono_font">
           // About me: Alexander Selorm Kubi
         </p>
 
         {/* Headline */}
-        <h1 className="text-5xl sm:text-6xl lg:text-8xl font-extrabold tracking-tight leading-[1.05]">
+        <h1 className="self-start text-start text-5xl sm:text-6xl lg:text-8xl font-extrabold tracking-tight leading-[1.05]">
           Still learning,{' '}
           <span className="whitespace-nowrap text-primary">still building.</span>
         </h1>
       </Hero>
 
       {/* Brief / intro */}
-      <Section className="text-base">
-        <div className="max-w-[65ch] space-y-8 text-start">
+      <Section className="pt-0" hasInnerContainerWidth={false}>
+        <div className="max-w-[65ch] space-y-6 text-start">
           {aboutMeData.brief.map((item, index) => (
-            <p key={index}>{item}</p>
+            <p key={index} className="text-lg leading-relaxed text-foreground/90">
+              {item}
+            </p>
           ))}
         </div>
       </Section>

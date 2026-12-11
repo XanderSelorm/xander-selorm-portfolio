@@ -106,7 +106,8 @@ const Hero: FunctionComponent<IProps> = ({
       isContentCentered
       hasInnerContainerWidth={false}
       className={cn(
-        'relative text-foreground flex flex-col items-start overflow-hidden',
+        // px-0: the inner container pads the content; padding here too would double it below max-w-6xl
+        'relative text-foreground flex flex-col items-start overflow-hidden px-0 sm:px-0 lg:px-0',
         isFullHeight && 'min-h-[85vh] h-[100dvh] justify-center',
         className,
       )}
