@@ -49,7 +49,7 @@ const Home: NextPage<Props> = ({ projects }) => {
 
       <Section>
         <div className="flex items-center justify-between w-full">
-          <h2 className="text-2xl font-bold">Featured Works</h2>
+          <h2 className="text-2xl font-bold">Featured work</h2>
           <Link
             href="/projects"
             className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
@@ -68,6 +68,7 @@ const Home: NextPage<Props> = ({ projects }) => {
               link={item.page ?? item.url}
               stack={item.stack}
               linkText={item.linkText}
+              role={item.role}
             />
           ))}
         </div>

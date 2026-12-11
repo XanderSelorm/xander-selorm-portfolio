@@ -53,7 +53,7 @@ const projectsData: IProject[] = [
     name: 'Order your favorite meals from your favorite chefs!',
     url: 'https://play.google.com/store/apps/details?id=com.arbutus.urcook',
     description:
-      'This is a customer facing apllication which brings cutomers directly in touch with their favorite chefs for their favorite meals.',
+      'A customer-facing app that puts customers directly in touch with their favorite chefs for their favorite meals.',
     image: '/imgs/projects/urcook-project.png',
     stack: 'Flutter | Firebase',
     page: '/projects/urcook',

@@ -44,16 +44,23 @@ const Hero: FunctionComponent<IProps> = ({
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (motionQuery.matches) return;
 
+    // Run the loop only while the layers are catching up to the mouse; it stops once settled.
+    const start = () => {
+      if (rafId.current === null) rafId.current = requestAnimationFrame(tick);
+    };
+
     const onMouseMove = (e: MouseEvent) => {
       const { left, top, width, height } = section.getBoundingClientRect();
       mouse.current = {
         x: (e.clientX - left) / width - 0.5,
         y: (e.clientY - top) / height - 0.5,
       };
+      start();
     };
 
     const onMouseLeave = () => {
       mouse.current = { x: 0, y: 0 };
+      start();
     };
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -76,17 +83,20 @@ const Hero: FunctionComponent<IProps> = ({
       if (gridRef.current)
         gridRef.current.style.backgroundPosition = `${c.xg}px ${c.yg}px`;
 
-      rafId.current = requestAnimationFrame(tick);
+      const settled =
+        Math.abs(c.x1 - x * 70) < 0.1 && Math.abs(c.y1 - y * 50) < 0.1 &&
+        Math.abs(c.x2 - x * -45) < 0.1 && Math.abs(c.y2 - y * -35) < 0.1 &&
+        Math.abs(c.xg - x * 12) < 0.1 && Math.abs(c.yg - y * 10) < 0.1;
+      rafId.current = settled ? null : requestAnimationFrame(tick);
     };
 
     section.addEventListener('mousemove', onMouseMove);
     section.addEventListener('mouseleave', onMouseLeave);
-    rafId.current = requestAnimationFrame(tick);
 
     return () => {
       section.removeEventListener('mousemove', onMouseMove);
       section.removeEventListener('mouseleave', onMouseLeave);
-      if (rafId.current) cancelAnimationFrame(rafId.current);
+      if (rafId.current !== null) cancelAnimationFrame(rafId.current);
     };
   }, []);
 

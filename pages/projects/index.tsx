@@ -43,6 +43,7 @@ const Projects: NextPage<Props> = ({ projects }) => {
               link={item.page ?? item.url}
               stack={item.stack}
               linkText={item.linkText}
+              role={item.role}
             />
           ))}
         </div>

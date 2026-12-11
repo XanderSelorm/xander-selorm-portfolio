@@ -28,7 +28,8 @@ const Navbar = () => {
       setScrolled(window.scrollY > 100);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -80,7 +81,7 @@ const Navbar = () => {
                 <li>
                   <Link
                     href="/contact"
-                    className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                    className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                   >
                     Get in touch
                   </Link>
@@ -137,7 +138,7 @@ const Navbar = () => {
                 <li>
                   <Link
                     href="/contact"
-                    className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                    className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                   >
                     Get in touch
                   </Link>

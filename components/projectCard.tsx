@@ -10,16 +10,18 @@ interface Props {
   link: string | null;
   stack: string;
   linkText?: string;
+  role?: string;
 }
 
 const ProjectCard = (props: Props) => {
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/20">
+    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/20">
       <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-muted">
         <Image
           src={props.imgSrc}
           alt={props.title}
           fill
+          sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw"
           style={{ objectFit: 'cover' }}
           className="transition-transform duration-500 group-hover:scale-105"
         />
@@ -29,6 +31,9 @@ const ProjectCard = (props: Props) => {
           {props.stack}
         </p>
         <h3 className="text-lg font-bold leading-snug">{props.title}</h3>
+        {props.role && (
+          <p className="text-sm font-medium text-foreground/80">{props.role}</p>
+        )}
         <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
           {props.description}
         </p>
@@ -40,7 +45,7 @@ const ProjectCard = (props: Props) => {
                 target: '_blank',
                 rel: 'noopener noreferrer',
               })}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80 after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
             >
               {props.linkText ?? 'View project'} <FiArrowUpRight className="h-4 w-4" />
             </Link>
