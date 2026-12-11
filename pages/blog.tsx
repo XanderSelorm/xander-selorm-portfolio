@@ -37,7 +37,7 @@ const Blog: NextPage<Props> = ({ posts }) => {
   return (
     <Layout
       title="Blog"
-      description="Articles by Alexander Selorm Kubi on frontend engineering, micro frontends, design and the craft of building software."
+      description="Articles by Alexander Selorm Kubi on frontend engineering, design, and the day-to-day of working in tech."
       canonicalPath="/blog"
     >
       <Hero ghostWords={['WRITE']} orbVariant="subtle" className="pb-0 min-h-[65dvh] justify-center">
@@ -45,8 +45,8 @@ const Blog: NextPage<Props> = ({ posts }) => {
           // Blog
         </p>
         <h1 className="self-start text-start text-5xl sm:text-6xl lg:text-8xl font-extrabold tracking-tight leading-[1.05]">
-          What I&apos;ve learned,{' '}
-          <span className="whitespace-nowrap text-primary">written down.</span>
+          Frontend, design, and{' '}
+          <span className="whitespace-nowrap text-primary">the job itself.</span>
         </h1>
       </Hero>
 
