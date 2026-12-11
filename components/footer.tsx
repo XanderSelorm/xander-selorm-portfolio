@@ -1,10 +1,10 @@
 import Link from 'next/link';
 
-const navLinks = [
+const navLinks: { label: string; href: string; external?: boolean }[] = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects' },
   { label: 'About Me', href: '/about-me' },
-  { label: 'Blog', href: 'https://dev.to/xanderselorm', external: true },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
 

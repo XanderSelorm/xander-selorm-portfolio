@@ -10,6 +10,7 @@ const staticPages: { path: string; changefreq: string; priority: number }[] = [
     { path: '/', changefreq: 'monthly', priority: 1.0 },
     { path: '/about-me', changefreq: 'monthly', priority: 0.8 },
     { path: '/projects', changefreq: 'monthly', priority: 0.9 },
+    { path: '/blog', changefreq: 'weekly', priority: 0.8 },
     { path: '/contact', changefreq: 'yearly', priority: 0.7 },
 ];
 

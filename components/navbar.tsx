@@ -7,15 +7,11 @@ import { useRouter } from 'next/router';
 import { cn } from 'lib/utils';
 import { ThemeToggle } from './ThemeToggle';
 
-const navLinks = [
+const navLinks: { label: string; link: string; target?: string }[] = [
   { label: 'Home', link: '/' },
   { label: 'Projects', link: '/projects' },
   { label: 'About Me', link: '/about-me' },
-  {
-    label: 'Blog',
-    link: 'https://dev.to/xanderselorm',
-    target: '_blank',
-  },
+  { label: 'Blog', link: '/blog' },
 ];
 
 const Navbar = () => {
